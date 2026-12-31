@@ -42,9 +42,9 @@ This is a narrow teaching-project review. It is not a third-party audit, does no
 
 ## Verification and static-analysis evidence
 
-GitHub Actions run **#23** for commit `97b40cdc6fa5ac0ef8267b7898011beb80a68028` completed successfully on 2027-01-01. It compiled with Solidity 0.8.26 and reported **9 tests passed, 0 failed**: two reentrancy tests and seven oracle-adapter tests, including 256 fuzz runs for positive-answer normalization and a zero-`startedAt` rejection case. Formatting, build, unit/fuzz tests, gas report, Slither, and JSON artifact upload all passed.
+GitHub Actions run **#26** for commit `514618dac3bf014f7c48a305110024d67973da58` completed successfully on 2027-01-01. It compiled with Solidity 0.8.26 and reported **9 tests passed, 0 failed**: two reentrancy tests and seven oracle-adapter tests, including 256 fuzz runs for positive-answer normalization and a zero-`startedAt` rejection case. Formatting, build, unit/fuzz tests, gas report, Slither, and JSON artifact upload all passed.
 
-Workflow: https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026667203
+Workflow: https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026855690
 
 The [Slither triage](SLITHER_TRIAGE.md) records four detector results: one High reentrancy finding confined to the intentionally vulnerable fixture, one Low timestamp-use warning for oracle freshness checks, and two Informational low-level-call notices for native ETH payouts. The Medium ignored-`startedAt` result and Low missing-event result from the earlier scan were addressed.
 
