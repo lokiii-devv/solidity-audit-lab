@@ -69,7 +69,7 @@ contract ReentrancyTest is Test {
         uint256 beforeBalance = address(attacker).balance;
         attacker.attack{value: 1 ether}();
 
-        assertEq(attacker.balance, beforeBalance + 1 ether);
+        assertEq(address(attacker).balance, beforeBalance + 1 ether);
         assertEq(address(patched).balance, 5 ether);
         assertTrue(attacker.nestedCallFailed());
         assertEq(patched.credit(address(attacker)), 0);
