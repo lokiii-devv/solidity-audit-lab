@@ -1,0 +1,10 @@
+out/
+cache/
+broadcast/
+.env
+.env.*
+!.env.example
+lib/
+node_modules/
+coverage/
+slither-report.json
