@@ -1,27 +1,17 @@
 # Solidity Audit Lab
 
-A practical smart-contract security lab containing intentionally vulnerable examples, exploit demonstrations, hardened alternatives, and concise audit write-ups.
+A hands-on smart-contract security repository with intentionally vulnerable fixtures, exploit PoCs, safer variants, oracle validation examples, and written review notes.
 
-> **Portfolio positioning:** Smart-contract security research and audit-practice lab covering vulnerability analysis, exploit reproduction, and remediation. The repository is educational; it does not represent a completed third-party audit.
+> **Status:** reentrancy lab and oracle adapter are implemented with Foundry tests. The repository's first CI build exposed a test compile issue that has since been fixed; the corrected commit is awaiting a fresh CI run. The included report is an internal preliminary review, not independent audit sign-off.
 
-## Learning objectives
+## Implemented case studies
 
-- Recognize common Solidity failure modes and their preconditions.
-- Build minimal, reproducible proof-of-concept tests.
-- Compare vulnerable and patched implementations.
-- Practice threat modeling, severity assessment, and remediation writing.
-- Combine static analysis, fuzzing, and symbolic/formal techniques.
-
-## Planned case studies
-
-| Topic | Vulnerable pattern | Defensive focus |
+| Case | Included implementation | Evidence |
 |---|---|---|
-| Reentrancy | External call before state update | Checks-effects-interactions, reentrancy guard |
-| Oracle manipulation | Spot price trusted as collateral value | TWAP / robust external oracle, bounds |
-| Flash-loan composition | Assumptions about transaction-local liquidity | Invariant and economic analysis |
-| Access control | Missing or over-broad authorization | Least privilege, role separation |
-| Signature replay | Missing domain / nonce / chain binding | EIP-712 domain and nonce handling |
-| Precision loss | Unsafe rounding and unit conversion | Full-precision math and invariant tests |
+| Reentrancy | Vulnerable ETH vault and checks-effects-interactions variant | Exploit and regression tests |
+| Oracle validation | Chainlink-compatible adapter with freshness, round, timestamp, positive-answer, and decimal checks | Unit and fuzz tests |
+
+Future case studies: oracle manipulation economics, flash-loan composition, signature replay, access-control mistakes, and precision/rounding issues.
 
 ## Repository layout
 
@@ -29,43 +19,34 @@ A practical smart-contract security lab containing intentionally vulnerable exam
 src/
   vulnerable/
   patched/
+  oracles/
 test/
-  exploits/
-  properties/
 audits/
-  templates/
-  findings/
-scripts/
-  analysis/
+  INITIAL_SECURITY_REVIEW.md
+.github/workflows/
 ```
 
-Each case study should include:
-1. A short threat model and affected invariant.
-2. The vulnerable contract and a minimal exploit PoC.
-3. A patched implementation with regression tests.
-4. Static-analysis output and relevant fuzz/formal checks.
-5. A written finding with impact, likelihood, evidence, and remediation.
-
-## Tooling
-
-- Foundry for builds, unit tests, fuzz tests, and invariant tests.
-- Slither for static analysis.
-- Medusa for property-based smart-contract fuzzing.
-- Halmos for symbolic/formal checks where suitable.
-
-No single tool proves a contract secure. Tool output must be interpreted alongside manual review and economic reasoning.
-
-## Quick start
+## Build and test
 
 ```bash
-forge build
+forge install foundry-rs/forge-std --no-commit
+forge fmt
+forge build --sizes
 forge test -vvv
-slither .
+forge test --gas-report
 ```
 
-## Reporting standard
+The CI workflow formats, builds, runs unit/fuzz tests, and collects a gas report.
 
-**Current evidence:** this repository currently publishes the lab scope, case-study plan, and Foundry configuration. Vulnerable and patched implementations, executable exploit PoCs, completed audit reports, and tool output have not yet been published. Future findings will distinguish confirmed behavior from assumptions, include reproducible evidence, and avoid unsupported severity claims. This portfolio lab is not an audit certification or guarantee of security.
+## Preliminary security review
+
+Read [audits/INITIAL_SECURITY_REVIEW.md](audits/INITIAL_SECURITY_REVIEW.md). It records a confirmed reentrancy exploit in the intentionally vulnerable fixture, the patched checks-effects-interactions behavior, and the oracle adapter's feed-suitability limitation.
+
+The report is deliberately scoped. It does not audit unrelated protocols, does not certify the patched sample as production-ready, and is not a third-party audit.
+
+## Safety note
+
+The vulnerable contracts are educational PoC fixtures. Never fund or deploy them with real assets. Static analysis and tests do not replace independent review, economic threat modeling, and production controls.
 
 ## License
 
