@@ -38,7 +38,7 @@ forge test -vvv
 forge test --gas-report
 ```
 
-The CI workflow formats, builds, runs unit/fuzz tests, and collects a gas report. [Successful run #9](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53024574145) used Solidity 0.8.26 and reported 8 passed / 0 failed, including 256 fuzz runs.
+The CI workflow formats, builds, runs unit/fuzz tests, and collects a gas report. [Successful run #14](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53025455441) used Solidity 0.8.26 and reported 8 passed / 0 failed, including 256 fuzz runs.
 
 ## Preliminary security review
 
