@@ -2,7 +2,7 @@
 
 A hands-on smart-contract security repository with intentionally vulnerable fixtures, exploit PoCs, safer variants, oracle validation examples, and written review notes.
 
-> **Status:** reentrancy lab and oracle adapter are implemented. GitHub Actions CI run #9 passed formatting, build, 8 unit/fuzz tests, and gas reporting. A safe Base Sepolia demo deployment workflow is published; no on-chain deployment or independent audit is claimed.
+> **Status:** reentrancy lab and oracle adapter are implemented. GitHub Actions run [#23](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026667203) passed formatting, build, 9 unit/fuzz tests, gas reporting, and Slither artifact upload. A safe Base Sepolia demo deployment workflow is published; no on-chain deployment or independent audit is claimed.
 
 ## Implemented case studies
 
