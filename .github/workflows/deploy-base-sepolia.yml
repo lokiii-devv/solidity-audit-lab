@@ -1,6 +1,6 @@
 name: Deploy safe audit-lab demos to Base Sepolia
 
-on:
+"on":
   workflow_dispatch:
 
 permissions:
