@@ -42,7 +42,7 @@ The CI workflow formats, builds, runs unit/fuzz tests, collects a gas report, an
 
 ## Preliminary security review
 
-Read [audits/INITIAL_SECURITY_REVIEW.md](audits/INITIAL_SECURITY_REVIEW.md). It records a confirmed reentrancy exploit in the intentionally vulnerable fixture, the patched checks-effects-interactions behavior, and the oracle adapter's feed-suitability limitation.
+Read [audits/INITIAL_SECURITY_REVIEW.md](audits/INITIAL_SECURITY_REVIEW.md) and [audits/SLITHER_TRIAGE.md](audits/SLITHER_TRIAGE.md). The confirmed High reentrancy detector result is isolated to the deliberately vulnerable fixture; the patched vault and oracle adapter have separate regression/validation tests.
 
 The report is deliberately scoped. It does not audit unrelated protocols, does not certify the patched sample as production-ready, and is not a third-party audit.
 
