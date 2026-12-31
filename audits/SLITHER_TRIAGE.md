@@ -1,7 +1,7 @@
 # Slither Static-Analysis Triage — Solidity Audit Lab
 
 **Tool:** Slither, run from GitHub Actions  
-**Run:** [CI + Slither run #23](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026667203)  
+**Run:** [CI + Slither run #26](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026855690)  
 **Artifact:** `slither-static-analysis` (JSON)  
 **Status:** automated analysis and internal triage; not an independent audit.
 
@@ -22,7 +22,7 @@ No Medium impact detector result remains in this scan. The High result is intent
 
 ## CI verification
 
-Run #23 compiled with Solidity 0.8.26 and passed formatting, build, tests, gas reporting, Slither, and artifact upload. The tests reported **9 passed, 0 failed**, including 256 fuzz runs for positive price normalization.
+Run #26 compiled with Solidity 0.8.26 and passed formatting, build, tests, gas reporting, Slither, and artifact upload. The tests reported **9 passed, 0 failed**, including 256 fuzz runs for positive price normalization.
 
 Workflow: https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026667203
 
