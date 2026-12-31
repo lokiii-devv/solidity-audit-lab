@@ -35,10 +35,12 @@ contract OracleAdapter {
 
     /// @return price18 Feed answer normalized to 18 decimal places.
     function getPrice() external view returns (uint256 price18) {
-        (uint80 roundId, int256 answer,, uint256 updatedAt, uint80 answeredInRound) =
+        (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound) =
             feed.latestRoundData();
 
-        if (roundId == 0 || answeredInRound < roundId || updatedAt == 0) revert InvalidRound();
+        if (
+            roundId == 0 || answeredInRound < roundId || startedAt == 0 || updatedAt == 0
+        ) revert InvalidRound();
         if (answer <= 0) revert NonPositiveAnswer();
         if (updatedAt > block.timestamp) revert FutureTimestamp();
         if (block.timestamp - updatedAt > maxAge) revert StalePrice();
