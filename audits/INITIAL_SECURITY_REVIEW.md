@@ -42,9 +42,9 @@ This is a narrow teaching-project review. It is not a third-party audit, does no
 
 ## Verification status
 
-GitHub Actions CI run #7 for commit `1edfbb9116fa7aef8829210e0ec83fbc6ee70e40` completed successfully on 2027-01-01. It compiled with Solidity 0.8.26 and reported **8 tests passed, 0 failed**: 2 reentrancy tests and 6 oracle-adapter tests, including 256 fuzz runs for positive-answer normalization. Formatting, build, test, and gas-report steps completed successfully.
+GitHub Actions CI run #14 for commit `9b0bd90b1f34c77db416a4dc9922c3de175df0fc` completed successfully on 2027-01-01. It compiled with Solidity 0.8.26 and reported **8 tests passed, 0 failed**: 2 reentrancy tests and 6 oracle-adapter tests, including 256 fuzz runs for positive-answer normalization. Formatting, build, test, and gas-report steps completed successfully. The build includes the safe Base Sepolia deployment script and testnet mock-feed source.
 
-Workflow: https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53024071718
+Workflow: https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53025455441
 
 No Slither output, coverage figure, independent audit, or on-chain deployment is claimed. This CI result applies only to the commit recorded above.
 
