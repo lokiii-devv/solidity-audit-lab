@@ -2,7 +2,7 @@
 
 A practical smart-contract security lab containing intentionally vulnerable examples, exploit demonstrations, hardened alternatives, and concise audit write-ups.
 
-> **Status:** Initial scaffold. Educational only. Do not deploy vulnerable examples with real assets.
+> **Portfolio positioning:** Smart-contract security research and audit-practice lab covering vulnerability analysis, exploit reproduction, and remediation. The repository is educational; it does not represent a completed third-party audit.
 
 ## Learning objectives
 
@@ -65,7 +65,7 @@ slither .
 
 ## Reporting standard
 
-Findings will distinguish confirmed behavior from assumptions, include reproducible evidence, and avoid unsupported severity claims. No audit certification or guarantee of security is implied.
+**Current evidence:** this repository currently publishes the lab scope, case-study plan, and Foundry configuration. Vulnerable and patched implementations, executable exploit PoCs, completed audit reports, and tool output have not yet been published. Future findings will distinguish confirmed behavior from assumptions, include reproducible evidence, and avoid unsupported severity claims. This portfolio lab is not an audit certification or guarantee of security.
 
 ## License
 
