@@ -50,6 +50,7 @@ contract OracleAdapterTest is Test {
     }
 
     function test_RevertsOnStalePrice() public {
+        vm.warp(2 days);
         feed.setRound(2_000e8, block.timestamp - 1 hours - 1, 2, 2);
         vm.expectRevert(OracleAdapter.StalePrice.selector);
         adapter.getPrice();
