@@ -8,10 +8,11 @@ contract MockFeed is IAggregatorV3 {
     uint8 public override decimals = 8;
     uint80 public roundId = 1;
     int256 public answer = 2_000e8;
+    uint256 public startedAt;
     uint256 public updatedAt;
     uint80 public answeredInRound = 1;
 
-    constructor() { updatedAt = block.timestamp; }
+    constructor() { startedAt = block.timestamp; updatedAt = block.timestamp; }
 
     function setRound(int256 answer_, uint256 updatedAt_, uint80 round_, uint80 answered_) external {
         answer = answer_;
@@ -31,7 +32,7 @@ contract MockFeed is IAggregatorV3 {
         override
         returns (uint80, int256, uint256, uint256, uint80)
     {
-        return (roundId, answer, updatedAt, updatedAt, answeredInRound);
+        return (roundId, answer, startedAt, updatedAt, answeredInRound);
     }
 }
 
