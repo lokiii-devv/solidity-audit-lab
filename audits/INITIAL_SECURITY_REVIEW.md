@@ -3,7 +3,7 @@
 **Review type:** repository-internal, manual source review plus test design  
 **Status:** preliminary; not an independent audit or certification  
 **Review date:** 2027-01-01  
-**Scope:** `src/vulnerable/ReentrancyVault.sol`, `src/patched/ReentrancyVault.sol`, and `src/oracles/OracleAdapter.sol`  
+**Scope:** `src/vulnerable/ReentrancyVault.sol`, `src/patched/ReentrancyVault.sol`, `src/oracles/OracleAdapter.sol`, and `src/testnet/TestnetFeed.sol`  
 **Out of scope:** deployment configuration, key management, external feed governance, economic design, compiler toolchain supply chain, and any code not listed above.
 
 ## Executive summary
@@ -40,13 +40,15 @@ This is a narrow teaching-project review. It is not a third-party audit, does no
 - The adapter rejects zero/negative answers, stale/future timestamps, and incomplete rounds.
 - The fuzz test checks normalization over a range of positive feed answers.
 
-## Verification status
+## Verification and static-analysis evidence
 
-GitHub Actions CI run #14 for commit `9b0bd90b1f34c77db416a4dc9922c3de175df0fc` completed successfully on 2027-01-01. It compiled with Solidity 0.8.26 and reported **8 tests passed, 0 failed**: 2 reentrancy tests and 6 oracle-adapter tests, including 256 fuzz runs for positive-answer normalization. Formatting, build, test, and gas-report steps completed successfully. The build includes the safe Base Sepolia deployment script and testnet mock-feed source.
+GitHub Actions run **#23** for commit `97b40cdc6fa5ac0ef8267b7898011beb80a68028` completed successfully on 2027-01-01. It compiled with Solidity 0.8.26 and reported **9 tests passed, 0 failed**: two reentrancy tests and seven oracle-adapter tests, including 256 fuzz runs for positive-answer normalization and a zero-`startedAt` rejection case. Formatting, build, unit/fuzz tests, gas report, Slither, and JSON artifact upload all passed.
 
-Workflow: https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53025455441
+Workflow: https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026667203
 
-No Slither output, coverage figure, independent audit, or on-chain deployment is claimed. This CI result applies only to the commit recorded above.
+The [Slither triage](SLITHER_TRIAGE.md) records four detector results: one High reentrancy finding confined to the intentionally vulnerable fixture, one Low timestamp-use warning for oracle freshness checks, and two Informational low-level-call notices for native ETH payouts. The Medium ignored-`startedAt` result and Low missing-event result from the earlier scan were addressed.
+
+This is automated CI/static-analysis evidence for the recorded commit only. It is not a third-party audit, formal verification, or coverage guarantee. No on-chain deployment is claimed.
 
 ## Required before claiming production readiness
 
