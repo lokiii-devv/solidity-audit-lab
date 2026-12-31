@@ -16,8 +16,13 @@ contract MockFeed is IAggregatorV3 {
     function setRound(int256 answer_, uint256 updatedAt_, uint80 round_, uint80 answered_) external {
         answer = answer_;
         updatedAt = updatedAt_;
+        startedAt = updatedAt_;
         roundId = round_;
         answeredInRound = answered_;
+    }
+
+    function setStartedAt(uint256 startedAt_) external {
+        startedAt = startedAt_;
     }
 
     function latestRoundData()
@@ -64,6 +69,13 @@ contract OracleAdapterTest is Test {
 
     function test_RevertsOnIncompleteRound() public {
         feed.setRound(2_000e8, block.timestamp, 4, 3);
+        vm.expectRevert(OracleAdapter.InvalidRound.selector);
+        adapter.getPrice();
+    }
+
+    function test_RevertsOnZeroStartedAt() public {
+        feed.setRound(2_000e8, block.timestamp, 2, 2);
+        feed.setStartedAt(0);
         vm.expectRevert(OracleAdapter.InvalidRound.selector);
         adapter.getPrice();
     }
