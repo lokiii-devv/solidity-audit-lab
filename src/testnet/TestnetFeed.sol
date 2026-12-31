@@ -16,6 +16,8 @@ contract TestnetFeed is IAggregatorV3 {
     error NotOwner();
     error InvalidAnswer();
 
+    event AnswerUpdated(int256 current, uint80 indexed roundId, uint256 updatedAt);
+
     constructor(int256 initialAnswer) {
         if (initialAnswer <= 0) revert InvalidAnswer();
         owner = msg.sender;
@@ -32,6 +34,7 @@ contract TestnetFeed is IAggregatorV3 {
         startedAt = block.timestamp;
         updatedAt = block.timestamp;
         answeredInRound = roundId;
+        emit AnswerUpdated(answer_, roundId, updatedAt);
     }
 
     function latestRoundData()
