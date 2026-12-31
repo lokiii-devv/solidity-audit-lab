@@ -2,7 +2,7 @@
 
 A hands-on smart-contract security repository with intentionally vulnerable fixtures, exploit PoCs, safer variants, oracle validation examples, and written review notes.
 
-> **Status:** reentrancy lab and oracle adapter are implemented with Foundry tests. The repository's first CI build exposed a test compile issue that has since been fixed; the corrected commit is awaiting a fresh CI run. The included report is an internal preliminary review, not independent audit sign-off.
+> **Status:** reentrancy lab and oracle adapter are implemented. GitHub Actions CI run #7 completed successfully: formatting, build, 8 unit/fuzz tests, and gas-report steps passed. The included report is an internal preliminary review, not independent audit sign-off.
 
 ## Implemented case studies
 
@@ -36,7 +36,7 @@ forge test -vvv
 forge test --gas-report
 ```
 
-The CI workflow formats, builds, runs unit/fuzz tests, and collects a gas report.
+The CI workflow formats, builds, runs unit/fuzz tests, and collects a gas report. [Successful run #7](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53024071718) used Solidity 0.8.26 and reported 8 passed / 0 failed, including 256 fuzz runs.
 
 ## Preliminary security review
 
