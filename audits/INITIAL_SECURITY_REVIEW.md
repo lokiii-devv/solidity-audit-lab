@@ -3,12 +3,12 @@
 **Review type:** repository-internal, manual source review plus test design  
 **Status:** preliminary; not an independent audit or certification  
 **Review date:** 2027-01-01  
-**Scope:** `src/vulnerable/ReentrancyVault.sol`, `src/patched/ReentrancyVault.sol`, `src/oracles/OracleAdapter.sol`, and `src/testnet/TestnetFeed.sol`  
+**Scope:** `src/vulnerable/ReentrancyVault.sol`, `src/patched/ReentrancyVault.sol`, `src/oracles/OracleAdapter.sol`, `src/testnet/TestnetFeed.sol`, `src/vulnerable/TxOriginWallet.sol`, and `src/patched/OwnerWallet.sol`  
 **Out of scope:** deployment configuration, key management, external feed governance, economic design, compiler toolchain supply chain, and any code not listed above.
 
 ## Executive summary
 
-The repository includes an intentionally vulnerable reentrancy example, a checks-effects-interactions variant, and a minimal Chainlink-compatible price adapter with freshness and answer validation. The vulnerable contract is deliberately exploitable and must never hold real assets. The patched withdrawal updates user credit before making the external call. The oracle adapter rejects non-positive answers, stale/future timestamps, incomplete rounds, and unsupported decimal scales.
+The repository includes an intentionally vulnerable reentrancy example and checks-effects-interactions variant, a `tx.origin` authorization phishing example and `msg.sender`-based correction, and a minimal Chainlink-compatible price adapter with freshness and answer validation. The vulnerable contract is deliberately exploitable and must never hold real assets. The patched withdrawal updates user credit before making the external call. The oracle adapter rejects non-positive answers, stale/future timestamps, incomplete rounds, and unsupported decimal scales.
 
 This is a narrow teaching-project review. It is not a third-party audit, does not provide a security guarantee, and must not be represented as an audit of a production protocol.
 
@@ -34,13 +34,13 @@ This is a narrow teaching-project review. It is not a third-party audit, does no
 - **Impact:** a correctly formatted but economically wrong feed can still produce unsafe downstream valuations.
 - **Recommendation:** pin feed addresses per chain and asset; document feed decimals, heartbeat, deviation thresholds, sequencer assumptions where relevant, and owner/configuration controls. Add integration tests against the exact selected feed and downstream risk logic.
 
-## Positive observations
+### LAB-003 — `tx.origin` authorization permits phishing through an intermediary\n\n- **Severity:** High (intentional vulnerable fixture only)\n- **Location:** `src/vulnerable/TxOriginWallet.sol::withdraw`\n- **Status:** Demonstrated by a forwarder-based exploit test.\n- **Root cause:** authorization checks `tx.origin`, allowing an untrusted intermediary contract to invoke the wallet when the owner is the transaction origin.\n- **Impact:** a malicious contract can induce an owner to interact with it and redirect wallet funds.\n- **Remediation:** authorize the immediate caller with `msg.sender`; the companion `src/patched/OwnerWallet.sol` demonstrates this check.\n- **Disposition:** retained only as a deliberately vulnerable teaching example.\n\n## Positive observations
 
 - The patched teaching vault applies effects before the external ETH transfer.
 - The adapter rejects zero/negative answers, stale/future timestamps, and incomplete rounds.
 - The fuzz test checks normalization over a range of positive feed answers.
 
-## Verification and static-analysis evidence
+## Verification and static-analysis evidence\n\nThe additional `tx.origin` case study adds three regression tests: a successful phishing reproduction against the vulnerable wallet, rejection by the patched wallet when called through a forwarder, and a successful direct owner withdrawal. These tests require a new CI run; the historical run below predates this addition.
 
 GitHub Actions run **#26** for commit `514618dac3bf014f7c48a305110024d67973da58` completed successfully on 2027-01-01. It compiled with Solidity 0.8.26 and reported **9 tests passed, 0 failed**: two reentrancy tests and seven oracle-adapter tests, including 256 fuzz runs for positive-answer normalization and a zero-`startedAt` rejection case. Formatting, build, unit/fuzz tests, gas report, Slither, and JSON artifact upload all passed.
 
