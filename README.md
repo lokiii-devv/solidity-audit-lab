@@ -2,7 +2,7 @@
 
 A hands-on smart-contract security repository with intentionally vulnerable fixtures, exploit PoCs, safer variants, oracle validation examples, and written review notes.
 
-> **Status:** reentrancy lab and oracle adapter are implemented. GitHub Actions run [#26](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026855690) passed formatting, build, 9 unit/fuzz tests, gas reporting, and Slither artifact upload. A safe Base Sepolia demo deployment workflow is published; no on-chain deployment or independent audit is claimed.
+> **Status:** reentrancy, `tx.origin` authorization, and oracle-validation case studies are implemented. GitHub Actions run [#26](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026855690) passed formatting, build, 9 unit/fuzz tests, gas reporting, and Slither artifact upload. A safe Base Sepolia demo deployment workflow is published; no on-chain deployment or independent audit is claimed.
 
 ## Implemented case studies
 
@@ -10,8 +10,9 @@ A hands-on smart-contract security repository with intentionally vulnerable fixt
 |---|---|---|
 | Reentrancy | Vulnerable ETH vault and checks-effects-interactions variant | Exploit and regression tests |
 | Oracle validation | Chainlink-compatible adapter with freshness, round, timestamp, positive-answer, and decimal checks | Unit and fuzz tests |
+| `tx.origin` authorization | Vulnerable wallet and `msg.sender`-based owner-only variant | Forwarder phishing PoC and regression tests |
 
-Future case studies: oracle manipulation economics, flash-loan composition, signature replay, access-control mistakes, and precision/rounding issues.
+Future case studies: oracle manipulation economics, flash-loan composition, signature replay, and precision/rounding issues.
 
 ## Repository layout
 
@@ -42,7 +43,7 @@ The CI workflow formats, builds, runs unit/fuzz tests, collects a gas report, an
 
 ## Preliminary security review
 
-Read [audits/INITIAL_SECURITY_REVIEW.md](audits/INITIAL_SECURITY_REVIEW.md) and [audits/SLITHER_TRIAGE.md](audits/SLITHER_TRIAGE.md). The confirmed High reentrancy detector result is isolated to the deliberately vulnerable fixture; the patched vault and oracle adapter have separate regression/validation tests.
+Read [audits/INITIAL_SECURITY_REVIEW.md](audits/INITIAL_SECURITY_REVIEW.md) and [audits/SLITHER_TRIAGE.md](audits/SLITHER_TRIAGE.md). The confirmed High reentrancy detector result is isolated to the deliberately vulnerable fixture. The `tx.origin` case study is intentionally vulnerable and demonstrates why authorization must use the immediate caller; its patched companion checks `msg.sender`.
 
 The report is deliberately scoped. It does not audit unrelated protocols, does not certify the patched sample as production-ready, and is not a third-party audit.
 
