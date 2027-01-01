@@ -39,7 +39,7 @@ forge test -vvv
 forge test --gas-report
 ```
 
-The CI workflow checks patch whitespace, builds, runs unit/fuzz tests, collects a gas report, and uploads a Slither JSON report. [Latest successful run #46](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53113956428) used Solidity 0.8.26 and reported 12 passed / 0 failed. This includes three `tx.origin` phishing/regression tests, two reentrancy tests, and seven oracle-adapter tests.
+The CI workflow builds, runs unit/fuzz tests, collects a gas report, and uploads a Slither JSON report. [Latest successful run #46](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53113956428) used Solidity 0.8.26 and reported 12 passed / 0 failed. This includes three `tx.origin` phishing/regression tests, two reentrancy tests, and seven oracle-adapter tests.
 
 ## Preliminary security review
 
