@@ -204,4 +204,28 @@ contract SignatureReplayTest is Test {
         assertEq(finalRecipient.balance, 0);
         assertEq(address(reenterer).balance, 1 ether);
     }
+    function test_PatchedWalletRejectsSignatureAfterChainIdChanges() public {
+        uint256 deadline = block.timestamp + 1 days;
+        bytes memory signature = _typedSignature(patched, recipient, 1 ether, 0, deadline);
+
+        vm.chainId(block.chainid + 1);
+        vm.prank(attacker);
+        vm.expectRevert(NonceBoundSignatureWallet.InvalidSignature.selector);
+        patched.execute(recipient, 1 ether, deadline, signature);
+
+        assertEq(patched.nonce(), 0);
+        assertEq(recipient.balance, 0);
+    }
+
+    function test_PatchedWalletAcceptsSignatureAtExactDeadline() public {
+        uint256 deadline = block.timestamp;
+        bytes memory signature = _typedSignature(patched, recipient, 1 ether, 0, deadline);
+
+        vm.prank(attacker);
+        patched.execute(recipient, 1 ether, deadline, signature);
+
+        assertEq(recipient.balance, 1 ether);
+        assertEq(patched.nonce(), 1);
+    }
+
 }
