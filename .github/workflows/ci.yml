@@ -22,6 +22,12 @@ jobs:
         run: forge build --sizes
       - name: Unit and fuzz tests
         run: forge test -vvv
+      - name: Ensure vulnerable fixtures are not imported by deployment scripts
+        run: |
+          if grep -R -nE 'src/vulnerable|vulnerable/' script/; then
+            echo "::error::Deployment scripts must never import vulnerable teaching fixtures."
+            exit 1
+          fi
       - name: Gas report
         run: forge test --gas-report
       - name: Install Slither
