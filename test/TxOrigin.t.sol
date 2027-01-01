@@ -31,7 +31,7 @@ contract TxOriginTest is Test {
     }
 
     function test_TxOriginAuthorizationCanBePhishedThroughForwarder() public {
-        vm.prank(owner);
+        vm.prank(owner, owner);
         forwarder.drain(vulnerable, attacker);
 
         assertEq(attacker.balance, 5 ether);
@@ -39,7 +39,7 @@ contract TxOriginTest is Test {
     }
 
     function test_PatchedWalletRejectsForwardedWithdrawal() public {
-        vm.prank(owner);
+        vm.prank(owner, owner);
         vm.expectRevert(OwnerWallet.Unauthorized.selector);
         forwarder.attackPatched(patched, attacker);
 
