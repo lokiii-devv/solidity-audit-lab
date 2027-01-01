@@ -35,6 +35,26 @@ contract Reenterer {
     }
 }
 
+contract RejectingVaultUser {
+    IVault public immutable vault;
+
+    constructor(IVault vault_) {
+        vault = vault_;
+    }
+
+    function deposit() external payable {
+        vault.deposit{value: msg.value}();
+    }
+
+    function withdraw() external {
+        vault.withdraw();
+    }
+
+    receive() external payable {
+        revert("reject ETH");
+    }
+}
+
 contract ReentrancyTest is Test {
     address internal donor = address(0xD0);
     VulnerableVault internal vulnerable;
@@ -73,5 +93,17 @@ contract ReentrancyTest is Test {
         assertEq(address(patched).balance, 5 ether);
         assertTrue(attacker.nestedCallFailed());
         assertEq(patched.credit(address(attacker)), 0);
+    }
+
+    function test_PatchedVaultRestoresCreditWhenRecipientRejectsEther() public {
+        RejectingVaultUser user = new RejectingVaultUser(IVault(address(patched)));
+        vm.deal(address(user), 1 ether);
+        user.deposit{value: 1 ether}();
+
+        vm.expectRevert(PatchedVault.PaymentFailed.selector);
+        user.withdraw();
+
+        assertEq(patched.credit(address(user)), 1 ether);
+        assertEq(address(patched).balance, 1 ether);
     }
 }
