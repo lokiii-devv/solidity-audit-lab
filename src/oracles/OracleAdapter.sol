@@ -40,6 +40,7 @@ contract OracleAdapter {
 
         if (
             roundId == 0 || answeredInRound < roundId || startedAt == 0 || updatedAt == 0
+                || startedAt > block.timestamp
         ) revert InvalidRound();
         if (answer <= 0) revert NonPositiveAnswer();
         if (updatedAt > block.timestamp) revert FutureTimestamp();
