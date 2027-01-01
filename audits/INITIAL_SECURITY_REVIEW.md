@@ -44,6 +44,20 @@ The vulnerable contracts are deliberately exploitable and must never hold real a
 - **Remediation:** authorize the immediate caller with `msg.sender`; the companion `src/patched/OwnerWallet.sol` demonstrates this check.
 - **Disposition:** retained only as a deliberately vulnerable teaching example.
 
+
+
+### LAB-004 — Signed transfer can be replayed
+
+- **Severity:** High (intentional vulnerable fixture only).
+- **Location:** `src/vulnerable/ReplayableSignatureWallet.sol::execute`.
+- **Status:** Deterministic replay PoC included.
+- **Root cause:** the signed payload has no nonce, deadline, chain ID, or verifying-contract domain. The same valid signature can be submitted repeatedly while the wallet remains funded.
+- **Impact:** a transfer authorization can be consumed more than once.
+- **Reproduction:** `forge test --match-test test_ReplayableSignatureCanBeExecutedRepeatedly -vvv`.
+- **Remediation:** use domain-separated typed data, a sequential nonce, deadline, canonical low-s signature validation, and consume the nonce before the external call. `src/patched/NonceBoundSignatureWallet.sol` demonstrates these controls.
+- **Regression evidence:** tests reject same-signature replay and cross-wallet replay, reject expiry and high-s signatures, verify failed payouts roll back the nonce, and block callback reentrancy.
+- **Disposition:** retained only as a deliberately vulnerable teaching fixture.
+
 ## Positive observations
 
 - The patched teaching vault applies effects before the external ETH transfer.
@@ -70,16 +84,3 @@ This is automated CI/static-analysis evidence for the recorded commit only. It i
 ## Disclaimer
 
 This document records a limited internal review. It is not an independent smart-contract audit, formal verification, investment advice, or guarantee that the code is free from vulnerabilities.
-
-
-### LAB-004 — Signed transfer can be replayed
-
-- **Severity:** High (intentional vulnerable fixture only).
-- **Location:** `src/vulnerable/ReplayableSignatureWallet.sol::execute`.
-- **Status:** Deterministic replay PoC included.
-- **Root cause:** the signed payload has no nonce, deadline, chain ID, or verifying-contract domain. The same valid signature can be submitted repeatedly while the wallet remains funded.
-- **Impact:** a transfer authorization can be consumed more than once.
-- **Reproduction:** `forge test --match-test test_ReplayableSignatureCanBeExecutedRepeatedly -vvv`.
-- **Remediation:** use domain-separated typed data, a sequential nonce, deadline, canonical low-s signature validation, and consume the nonce before the external call. `src/patched/NonceBoundSignatureWallet.sol` demonstrates these controls.
-- **Regression evidence:** tests reject same-signature replay and cross-wallet replay, reject expiry and high-s signatures, verify failed payouts roll back the nonce, and block callback reentrancy.
-- **Disposition:** retained only as a deliberately vulnerable teaching fixture.
