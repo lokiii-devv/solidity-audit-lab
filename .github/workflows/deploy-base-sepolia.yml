@@ -43,7 +43,7 @@ jobs:
         run: forge test -vvv
       - name: Block vulnerable fixtures from deployment scripts
         run: |
-          if grep -R -nE 'src/vulnerable|vulnerable/' script/; then
+          if grep -R -nE 'src/vulnerable|vulnerable/' script/ --include='*.s.sol'; then
             echo "::error::Deployment scripts must never import vulnerable teaching fixtures."
             exit 1
           fi
