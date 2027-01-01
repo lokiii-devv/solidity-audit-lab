@@ -110,6 +110,12 @@ contract OracleAdapterTest is Test {
         adapter.getPrice();
     }
 
+    function test_RevertsOnFutureStartedAt() public {
+        feed.setStartedAt(block.timestamp + 1);
+        vm.expectRevert(OracleAdapter.InvalidRound.selector);
+        adapter.getPrice();
+    }
+
     function test_RevertsWhenFeedDecimalsExceedEighteen() public {
         feed.setDecimals(19);
         vm.expectRevert(OracleAdapter.UnsupportedDecimals.selector);
