@@ -42,9 +42,9 @@ This is a narrow teaching-project review. It is not a third-party audit, does no
 
 ## Verification and static-analysis evidence\n\nThe additional `tx.origin` case study adds three regression tests: a successful phishing reproduction against the vulnerable wallet, rejection by the patched wallet when called through a forwarder, and a successful direct owner withdrawal. These tests require a new CI run; the historical run below predates this addition.
 
-GitHub Actions run **#26** for commit `514618dac3bf014f7c48a305110024d67973da58` completed successfully on 2027-01-01. It compiled with Solidity 0.8.26 and reported **9 tests passed, 0 failed**: two reentrancy tests and seven oracle-adapter tests, including 256 fuzz runs for positive-answer normalization and a zero-`startedAt` rejection case. Formatting, build, unit/fuzz tests, gas report, Slither, and JSON artifact upload all passed.
+GitHub Actions run [#56](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53113669486) completed successfully on 2027-01-01. It compiled with Solidity 0.8.26 and reported **12 tests passed, 0 failed**: three `tx.origin` authorization tests, two reentrancy tests, and seven oracle-adapter tests. Build, unit/fuzz tests, gas report, Slither, and JSON artifact upload passed. The CI workflow performs a non-mutating whitespace/patch check; it does not claim a strict formatter gate.
 
-Workflow: https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026855690
+Workflow: https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53113669486
 
 The [Slither triage](SLITHER_TRIAGE.md) records four detector results: one High reentrancy finding confined to the intentionally vulnerable fixture, one Low timestamp-use warning for oracle freshness checks, and two Informational low-level-call notices for native ETH payouts. The Medium ignored-`startedAt` result and Low missing-event result from the earlier scan were addressed.
 
