@@ -27,7 +27,7 @@
 | Oracle adapter | Validates response structure and freshness | Select and verify feed identity, denomination, heartbeat, chain and governance for any application |
 | L2 sequencer protection | Not built into the generic Audit Lab adapter | Add sequencer uptime and grace-period controls before use in an L2 lending context |
 | Economic oracle manipulation | Not implemented | Add an application-specific threat model and manipulation-cost analysis |
-| Test breadth | Unit/fuzz PoCs for included labs | Add stateful invariants and cross-contract composition tests |
+| Test breadth | Unit/fuzz PoCs for included labs, including signature replay edge cases | Add stateful invariants and cross-contract composition tests for future labs |
 | Independent review | Not obtained | Obtain an external review for any proposed production adaptation |
 
 ## CI evidence
@@ -39,7 +39,7 @@ A clean pipeline does not mean the deliberately vulnerable fixtures are safe; ex
 ## Release gates
 
 - [x] Separate vulnerable fixtures from patched examples.
-- [x] Include exploit/regression tests for the documented reentrancy and `tx.origin` cases.
+- [x] Include exploit/regression tests for the documented reentrancy and `tx.origin` cases.\n- [x] Add a signature-replay case study with a nonce/domain/deadline-bound companion and deterministic replay, cross-domain, expiry, malleability, rollback and reentrancy tests.
 - [x] Keep vulnerable fixtures out of Solidity deployment scripts through a CI guard.
 - [x] Deploy workflow targets patched/testnet examples only (workflow not executed here).
 - [x] Document oracle-adapter assumptions and the absence of generic L2 sequencer protection.
