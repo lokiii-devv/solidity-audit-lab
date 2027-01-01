@@ -1,30 +1,28 @@
 # Slither Static-Analysis Triage — Solidity Audit Lab
 
-**Tool:** Slither, run from GitHub Actions  
-**Run:** [CI + Slither run #26](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026855690)  
+**Tool:** Slither 0.11.6 via GitHub Actions  
+**Run:** [#46 — static-analysis pipeline](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53113956428)  
 **Artifact:** `slither-static-analysis` (JSON)  
+**Scope:** seven repository contracts; dependencies excluded  
 **Status:** automated analysis and internal triage; not an independent audit.
 
 ## Scan summary
 
-The latest scan completed successfully and reported four detector results:
+Slither analyzed seven contracts and reported eight result entries across five detector categories.
 
-| Detector | Impact | Triage |
+| Detector | Impact / location | Triage |
 |---|---|---|
-| `reentrancy-eth` in `src/vulnerable/ReentrancyVault.sol::withdraw` | High | **Confirmed, intentional teaching vulnerability.** External ETH transfer occurs before credit is cleared. The exploit test demonstrates the failure. This source is kept only for education and must never be deployed or funded. |
-| `timestamp` in `OracleAdapter.getPrice` | Low | Expected false positive for this use: `updatedAt` is checked against the current block time to reject future-dated and stale oracle rounds. It is not used for randomness or time-dependent rewards. |
-| `low-level-calls` in vulnerable vault | Informational | Same intentionally vulnerable training fixture; expected. |
-| `low-level-calls` in patched vault | Informational | Native ETH payout requires a recipient callback. Credit is zeroed before the external call (checks-effects-interactions), and the regression test verifies a nested withdrawal fails. |
+| `arbitrary-send-eth` | Vulnerable `TxOriginWallet.withdraw` | Intentional teaching fixture: recipient is caller-supplied and authorization is deliberately flawed. Never deploy or fund this contract. |
+| `reentrancy-eth` | Vulnerable `ReentrancyVault.withdraw` | Confirmed, intentional teaching vulnerability. External ETH transfer occurs before credit is cleared; exploit PoC demonstrates the failure. |
+| `tx-origin` | Vulnerable `TxOriginWallet.withdraw` | Confirmed, intentional teaching vulnerability. The PoC demonstrates that an intermediary can exploit `tx.origin` authorization. The patched wallet uses `msg.sender`. |
+| `timestamp` | `OracleAdapter.getPrice` | Expected use: timestamp comparisons reject future-dated and stale oracle rounds. Not used for randomness or time-dependent rewards. |
+| `low-level-calls` | Vulnerable and patched native ETH payout functions | Expected native ETH transfers. Vulnerable fixtures intentionally retain unsafe ordering; patched vault updates credit before the callback. The owner wallet uses `msg.sender` authorization. |
 
-The earlier `unused-return` result for the oracle round's `startedAt` value was addressed: the adapter now rejects a zero `startedAt`. The mock test feed now emits `AnswerUpdated`, addressing the earlier missing-event detector result.
-
-No Medium impact detector result remains in this scan. The High result is intentionally retained in the vulnerable fixture; it is not a vulnerability in the patched sample. Static analysis does not prove the patched sample or any other contract secure.
+High detector findings are confined to intentionally vulnerable teaching fixtures. Informational low-level-call notices also include the patched examples because native ETH payouts use recipient callbacks. Static analysis does not prove the patched examples or any other code secure.
 
 ## CI verification
 
-Run #26 compiled with Solidity 0.8.26 and passed formatting, build, tests, gas reporting, Slither, and artifact upload. The tests reported **9 passed, 0 failed**, including 256 fuzz runs for positive price normalization.
-
-Workflow: https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026667203
+GitHub Actions [run #46](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53113956428) compiled with Solidity 0.8.26 and passed build, 12 unit/fuzz tests, gas reporting, Slither, and artifact upload. The CI workflow performs a non-mutating whitespace/patch check; it does not claim a strict formatter gate.
 
 ## Reproduction
 
@@ -33,4 +31,4 @@ python -m pip install --upgrade slither-analyzer
 slither . --exclude-dependencies --fail-none --json slither-report.json
 ```
 
-See [INITIAL_SECURITY_REVIEW.md](INITIAL_SECURITY_REVIEW.md) for the scoped manual review and [the repository README](../README.md) for build instructions.
+See [INITIAL_SECURITY_REVIEW.md](INITIAL_SECURITY_REVIEW.md), [EXTERNAL_REVIEW_SCOPE.md](EXTERNAL_REVIEW_SCOPE.md), and [the repository README](../README.md).
