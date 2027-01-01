@@ -33,6 +33,13 @@ contract NonceBoundSignatureWallet {
 
     receive() external payable {}
 
+    modifier nonReentrant() {
+        if (entered) revert ReentrantCall();
+        entered = true;
+        _;
+        entered = false;
+    }
+
     function domainSeparator() public view returns (bytes32) {
         return keccak256(
             abi.encode(
@@ -50,10 +57,9 @@ contract NonceBoundSignatureWallet {
         uint256 amount,
         uint256 deadline,
         bytes calldata signature
-    ) external {
+    ) external nonReentrant {
         if (recipient == address(0)) revert InvalidRecipient();
         if (block.timestamp > deadline) revert ExpiredSignature();
-        if (entered) revert ReentrantCall();
 
         bytes32 structHash = keccak256(
             abi.encode(TRANSFER_TYPEHASH, recipient, amount, nonce, deadline)
@@ -66,9 +72,7 @@ contract NonceBoundSignatureWallet {
         // Consume the signature before making the external call. A failed payment
         // reverts atomically and restores the nonce.
         ++nonce;
-        entered = true;
         (bool ok,) = recipient.call{value: amount}("");
-        entered = false;
         if (!ok) revert TransferFailed();
     }
 
