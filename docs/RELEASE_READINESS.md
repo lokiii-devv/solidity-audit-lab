@@ -10,7 +10,6 @@
 | Authorization | `tx.origin` wallet authorization | `msg.sender` owner authorization | Forwarder phishing PoC and regression tests |
 | Oracle response validation | No intentionally vulnerable production oracle is supplied | Chainlink-compatible adapter validates answer, round, timestamps, freshness and decimals | Unit and fuzz tests |
 | Signature replay | Signed transfer with no nonce or domain | EIP-712 chain/contract domain, nonce, deadline, low-s/v validation and reentrancy lock | 9 replay/edge-case tests |
-| Signature replay | Signed transfer with no nonce or domain | EIP-712 chain/contract domain, nonce, deadline, low-s/v validation and reentrancy lock | 9 replay/edge-case tests |
 
 ## Fixture isolation policy
 
