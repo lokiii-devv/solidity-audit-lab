@@ -1,8 +1,8 @@
 # Solidity Audit Lab
 
-A hands-on smart-contract security repository with intentionally vulnerable fixtures, exploit PoCs, safer teaching variants, oracle validation examples, and written review notes.
+A hands-on smart-contract security repository with intentionally vulnerable fixtures, exploit PoCs, safer teaching variants, signature-replay protections, oracle validation examples, and written review notes.
 
-> **Status:** educational security lab covering reentrancy, `tx.origin` authorization, signature replay, and oracle-response validation. CI builds and tests the examples, runs Slither with a severity gate, and blocks vulnerable-fixture imports from Solidity deployment scripts. No independent audit or on-chain deployment is claimed.
+> **Status:** educational security lab covering reentrancy, `tx.origin` authorization, signature replay, and oracle-response validation. CI builds and tests the examples, runs Slither with a severity gate, and blocks vulnerable-fixture imports from Solidity deployment scripts. Main-branch CI [run #53158622734](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53158622734) passed 27 Foundry tests, the vulnerable-fixture deployment guard, gas reporting, Slither and the severity gate. No independent audit or on-chain deployment is claimed.
 
 ## Implemented case studies
 
