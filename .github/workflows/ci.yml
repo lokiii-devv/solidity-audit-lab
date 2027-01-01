@@ -18,8 +18,8 @@ jobs:
           version: stable
       - name: Install forge-std
         run: forge install foundry-rs/forge-std --no-commit
-      - name: Format check
-        run: forge fmt --check
+      - name: Whitespace and patch check
+        run: git diff --check
       - name: Build
         run: forge build --sizes
       - name: Unit and fuzz tests
