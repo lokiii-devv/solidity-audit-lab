@@ -106,6 +106,8 @@ contract OracleAdapterTest is Test {
 
     function test_RevertsOnFutureTimestamp() public {
         feed.setRound(2_000e8, block.timestamp + 1, 2, 2);
+        // Keep startedAt valid so this specifically exercises updatedAt validation.
+        feed.setStartedAt(block.timestamp);
         vm.expectRevert(OracleAdapter.FutureTimestamp.selector);
         adapter.getPrice();
     }
