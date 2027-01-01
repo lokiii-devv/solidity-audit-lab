@@ -32,3 +32,8 @@ Review the exact commit supplied by the repository owner. Initial scope:
 - Signed report or a verifiable public report URL.
 
 This repository is a teaching lab, not a production protocol. Internal reviews, tests, and static-analysis results must not be represented as independent audits. Re-review material changes made after the reviewed commit.
+
+
+## Additional case study added
+
+The lab now includes an intentionally replayable signed-transfer wallet and a safer EIP-712 companion. A reviewer should verify domain separator encoding, chain/contract binding, nonce lifecycle, deadline boundary behavior, low-s/v checks, external-call rollback semantics and callback reentrancy. This addition is a teaching implementation, not an independent review.
