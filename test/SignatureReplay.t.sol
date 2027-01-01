@@ -46,7 +46,7 @@ contract ReenteringSignatureRecipient {
 
 contract SignatureReplayTest is Test {
     uint256 internal constant OWNER_KEY = 0xA11CE;
-    uint256 internal constant SECP256K1_ORDER =
+    uint256 internal constant SECP256K1_GROUP_ORDER =
         0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141;
 
     address internal owner;
@@ -173,7 +173,7 @@ contract SignatureReplayTest is Test {
             s := mload(add(signature, 64))
             v := byte(0, mload(add(signature, 96)))
         }
-        bytes32 highS = bytes32(SECP256K1_ORDER - uint256(s));
+        bytes32 highS = bytes32(SECP256K1_GROUP_ORDER - uint256(s));
         uint8 highV = v == 27 ? 28 : 27;
         bytes memory malleable = abi.encodePacked(r, highS, highV);
 
