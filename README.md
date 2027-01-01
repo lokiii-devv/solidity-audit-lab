@@ -45,7 +45,7 @@ The CI workflow builds, runs unit/fuzz tests, collects a gas report, and uploads
 
 Read [audits/INITIAL_SECURITY_REVIEW.md](audits/INITIAL_SECURITY_REVIEW.md) and [audits/SLITHER_TRIAGE.md](audits/SLITHER_TRIAGE.md). The [independent review scope](audits/EXTERNAL_REVIEW_SCOPE.md) defines what an external reviewer should cover. The confirmed High reentrancy detector result is isolated to the deliberately vulnerable fixture. The `tx.origin` case study is intentionally vulnerable and demonstrates why authorization must use the immediate caller; its patched companion checks `msg.sender`.
 
-The report is deliberately scoped. It does not audit unrelated protocols, does not certify the patched sample as production-ready, and is not a third-party audit.
+The report is deliberately scoped. It does not audit unrelated protocols, does not certify the patched sample as production-ready, and is not a third-party audit. See [the independent review scope](audits/EXTERNAL_REVIEW_SCOPE.md) for an external reviewer brief.
 
 ## Base Sepolia demonstration
 
