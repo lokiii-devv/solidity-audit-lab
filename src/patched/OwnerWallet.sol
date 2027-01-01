@@ -7,14 +7,17 @@ contract OwnerWallet {
 
     error Unauthorized();
     error TransferFailed();
+    error InvalidAddress();
 
     constructor(address owner_) {
+        if (owner_ == address(0)) revert InvalidAddress();
         owner = owner_;
     }
 
     receive() external payable {}
 
     function withdraw(address payable recipient, uint256 amount) external {
+        if (recipient == address(0)) revert InvalidAddress();
         if (msg.sender != owner) revert Unauthorized();
         (bool ok,) = recipient.call{value: amount}("");
         if (!ok) revert TransferFailed();
