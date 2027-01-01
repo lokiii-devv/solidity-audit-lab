@@ -11,4 +11,4 @@ via_ir = true
 [fmt]
 line_length = 100
 tab_width = 4
-bracket_spacing = true
+bracket_spacing = false
