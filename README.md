@@ -2,7 +2,7 @@
 
 A hands-on smart-contract security repository with intentionally vulnerable fixtures, exploit PoCs, safer variants, oracle validation examples, and written review notes.
 
-> **Status:** reentrancy, `tx.origin` authorization, and oracle-validation case studies are implemented. GitHub Actions run [#26](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026855690) passed formatting, build, 9 unit/fuzz tests, gas reporting, and Slither artifact upload. A safe Base Sepolia demo deployment workflow is published; no on-chain deployment or independent audit is claimed.
+> **Status:** reentrancy, `tx.origin` authorization, and oracle-validation case studies are implemented. GitHub Actions run [#56](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53113669486) passed build, 12 unit/fuzz tests, gas reporting, and Slither artifact upload. A safe Base Sepolia demo deployment workflow is published; no on-chain deployment or independent audit is claimed.
 
 ## Implemented case studies
 
@@ -39,7 +39,7 @@ forge test -vvv
 forge test --gas-report
 ```
 
-The CI workflow formats, builds, runs unit/fuzz tests, collects a gas report, and uploads a Slither JSON report. [Successful run #26](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53026855690) used Solidity 0.8.26 and reported 9 passed / 0 failed, including 256 fuzz runs.
+The CI workflow checks patch whitespace, builds, runs unit/fuzz tests, collects a gas report, and uploads a Slither JSON report. [Latest successful run #56](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53113669486) used Solidity 0.8.26 and reported 12 passed / 0 failed. This includes three `tx.origin` phishing/regression tests, two reentrancy tests, and seven oracle-adapter tests.
 
 ## Preliminary security review
 
