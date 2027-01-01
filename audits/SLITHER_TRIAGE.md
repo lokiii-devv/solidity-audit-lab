@@ -32,3 +32,8 @@ slither . --exclude-dependencies --fail-none --json slither-report.json
 ```
 
 See [INITIAL_SECURITY_REVIEW.md](INITIAL_SECURITY_REVIEW.md), [EXTERNAL_REVIEW_SCOPE.md](EXTERNAL_REVIEW_SCOPE.md), and [the repository README](../README.md).
+
+
+## Signature replay case study follow-up
+
+The vulnerable `ReplayableSignatureWallet` intentionally omits replay protection and is isolated under `src/vulnerable/`; expected High findings in this fixture remain intentionally allowlisted only when every reported source path belongs to that directory. The patched `NonceBoundSignatureWallet` binds typed data to chain ID and verifying contract, includes a sequential nonce and deadline, rejects non-canonical high-s signatures, consumes the nonce before the ETH callback, and uses a reentrancy lock. Any High/Medium finding in the patched file remains blocking pending specific review; the vulnerable-fixture allowlist must not be broadened to cover the patched directory.
