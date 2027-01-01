@@ -9,7 +9,8 @@ A hands-on smart-contract security repository with intentionally vulnerable fixt
 | Case | Vulnerable teaching fixture | Safer companion | Evidence |
 |---|---|---|---|
 | Reentrancy | ETH vault that performs the external call before clearing credit | Checks-effects-interactions vault | Exploit PoC and regression tests |
-| Oracle response validation | No live feed or market-suitability guarantee is provided | Chainlink-compatible adapter with positive-answer, round, timestamp, freshness, and decimal checks | Unit and fuzz tests |\n| Signature replay | Personal-sign transfer without nonce or domain separation | EIP-712 domain, chain/contract binding, nonce, deadline, low-s signature, and reentrancy lock | Replay exploit plus replay, cross-wallet, expiry, signature-malleability, payout-rollback and reentrancy tests |
+| Oracle response validation | No live feed or market-suitability guarantee is provided | Chainlink-compatible adapter with positive-answer, round, timestamp, freshness, and decimal checks | Unit and fuzz tests |
+| Signature replay | Personal-sign transfer without nonce or domain separation | EIP-712 domain, chain/contract binding, nonce, deadline, low-s signature, and reentrancy lock | Replay exploit plus replay, cross-wallet, expiry, signature-malleability, payout-rollback and reentrancy tests |
 | `tx.origin` authorization | Wallet with origin-based authorization | Owner wallet using `msg.sender` | Forwarder phishing PoC and regression tests |
 
 Future topics such as oracle manipulation economics, flash-loan composition, and precision/rounding are not claimed as implemented.
@@ -53,7 +54,11 @@ python script/ci/check_slither.py slither-report.json
 
 The CI workflow compiles with Solidity 0.8.26, runs the Foundry test suite and gas report, checks that vulnerable fixtures are not imported by Solidity deployment scripts, runs Slither, enforces a severity gate, and uploads the JSON artifact. Expected high-impact findings in intentionally vulnerable teaching fixtures are not evidence that those fixtures are safe; the triage must be read alongside each lab.
 
-## Signature replay case study\n\nThe new `ReplayableSignatureWallet` fixture demonstrates repeated execution of a signed transfer because it omits nonce, deadline, and EIP-712 domain separation. `NonceBoundSignatureWallet` demonstrates a safer pattern using chain ID + verifying-contract domain separation, sequential nonce, expiry, canonical low-s signatures, checks-effects-interactions and a reentrancy lock. See [signature replay tests](test/SignatureReplay.t.sol). Neither teaching contract is an audited production wallet.\n\n## Security and authoring documentation
+## Signature replay case study
+
+The new `ReplayableSignatureWallet` fixture demonstrates repeated execution of a signed transfer because it omits nonce, deadline, and EIP-712 domain separation. `NonceBoundSignatureWallet` demonstrates a safer pattern using chain ID + verifying-contract domain separation, sequential nonce, expiry, canonical low-s signatures, checks-effects-interactions and a reentrancy lock. See [signature replay tests](test/SignatureReplay.t.sol). Neither teaching contract is an audited production wallet.
+
+## Security and authoring documentation
 
 - [Initial internal security review](audits/INITIAL_SECURITY_REVIEW.md)
 - [Slither static-analysis triage](audits/SLITHER_TRIAGE.md)
