@@ -3,12 +3,12 @@
 **Review type:** repository-internal, manual source review plus test-evidence summary  
 **Status:** preliminary; not an independent audit or certification  
 **Review date:** 2027-01-01  
-**Scope:** vulnerable and patched reentrancy examples, vulnerable and patched `tx.origin` wallet examples, `src/oracles/OracleAdapter.sol`, and `src/testnet/TestnetFeed.sol)  
+**Scope:** vulnerable and patched reentrancy examples, vulnerable and patched `tx.origin` wallet examples, vulnerable and patched signature wallet examples, `src/oracles/OracleAdapter.sol`, and `src/testnet/TestnetFeed.sol`  
 **Out of scope:** deployment configuration, key management, external feed governance, economic design, compiler toolchain supply chain, and any code not listed above.
 
 ## Executive summary
 
-The repository contains two intentionally vulnerable teaching examples: reentrant ETH withdrawal and `tx.origin`-based authorization. Each has a safer companion and an exploit/regression test. It also includes a Chainlink-compatible oracle adapter with freshness, round, timestamp, positive-answer, and decimal checks.
+The repository contains three intentionally vulnerable teaching examples: reentrant ETH withdrawal, `tx.origin`-based authorization, and replayable signed transfers. Each has a safer companion and exploit/regression tests. It also includes a Chainlink-compatible oracle adapter with freshness, round, timestamp, positive-answer, and decimal checks.
 
 The vulnerable contracts are deliberately exploitable and must never hold real assets. This is a teaching lab, not a production protocol. This document is not a third-party audit and must not be represented as one.
 
@@ -57,7 +57,7 @@ GitHub Actions [run #59](https://github.com/lokiii-devv/solidity-audit-lab/actio
 
 The [Slither triage](SLITHER_TRIAGE.md) records the findings from the scan. Intentional vulnerabilities in the teaching fixtures are clearly separated from the patched examples.
 
-This is automated CI/static-analysis evidence for the recorded commit only. It is not a third-party audit, formal verification, or coverage guarantee. No on-chain deployment is claimed.
+This is automated CI/static-analysis evidence for the recorded commit only. It is not a third-party audit, formal verification, or coverage guarantee. No on-chain deployment is claimed. The signature replay case study is scoped to the exact main-branch implementation and test commit; it has not received an independent review.
 
 ## Required before claiming production readiness
 
@@ -70,3 +70,16 @@ This is automated CI/static-analysis evidence for the recorded commit only. It i
 ## Disclaimer
 
 This document records a limited internal review. It is not an independent smart-contract audit, formal verification, investment advice, or guarantee that the code is free from vulnerabilities.
+
+
+### LAB-004 — Signed transfer can be replayed
+
+- **Severity:** High (intentional vulnerable fixture only).
+- **Location:** `src/vulnerable/ReplayableSignatureWallet.sol::execute`.
+- **Status:** Deterministic replay PoC included.
+- **Root cause:** the signed payload has no nonce, deadline, chain ID, or verifying-contract domain. The same valid signature can be submitted repeatedly while the wallet remains funded.
+- **Impact:** a transfer authorization can be consumed more than once.
+- **Reproduction:** `forge test --match-test test_ReplayableSignatureCanBeExecutedRepeatedly -vvv`.
+- **Remediation:** use domain-separated typed data, a sequential nonce, deadline, canonical low-s signature validation, and consume the nonce before the external call. `src/patched/NonceBoundSignatureWallet.sol` demonstrates these controls.
+- **Regression evidence:** tests reject same-signature replay and cross-wallet replay, reject expiry and high-s signatures, verify failed payouts roll back the nonce, and block callback reentrancy.
+- **Disposition:** retained only as a deliberately vulnerable teaching fixture.
