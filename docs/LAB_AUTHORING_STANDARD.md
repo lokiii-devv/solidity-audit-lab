@@ -23,4 +23,4 @@
 
 ## Current scope boundaries
 
-The existing labs cover reentrancy, `tx.origin` authorization, and oracle response validation. The oracle adapter's response checks do not establish that a particular feed is economically suitable, and it does not provide L2 sequencer uptime protection. Any new case study must state its own chain, oracle, token, and application assumptions rather than inheriting a false universal-security claim.
+The existing labs cover reentrancy, `tx.origin` authorization, signature replay, and oracle response validation. The oracle adapter's response checks do not establish that a particular feed is economically suitable, and it does not provide L2 sequencer uptime protection. Any new case study must state its own chain, oracle, token, and application assumptions rather than inheriting a false universal-security claim.
