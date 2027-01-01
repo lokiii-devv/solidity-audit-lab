@@ -61,15 +61,16 @@ The vulnerable contracts are deliberately exploitable and must never hold real a
 ## Positive observations
 
 - The patched teaching vault applies effects before the external ETH transfer.
-- The patched owner wallet checks `msg.sender` rather than `tx.origin`.\n- The patched signature wallet binds owner-approved transfers to EIP-712 chain/contract domain, nonce and deadline; it rejects high-s signatures and blocks callback reentrancy.
+- The patched owner wallet checks `msg.sender` rather than `tx.origin`.
+- The patched signature wallet binds owner-approved transfers to EIP-712 chain/contract domain, nonce and deadline; it rejects high-s signatures and blocks callback reentrancy.
 - The adapter rejects zero/negative answers, stale/future timestamps, incomplete rounds, and unsupported decimal scales.
 - Regression tests cover the exploit and patched behavior for both vulnerable examples.
 
 ## Verification and static-analysis evidence
 
-GitHub Actions [run #53157915970](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53157915970) completed successfully on 2027-01-01 for the signature-replay implementation branch. Solidity 0.8.26 build and **27 Foundry tests passed, 0 failed**: three `tx.origin` tests, three reentrancy tests, nine signature-replay tests, and twelve oracle-adapter tests. Vulnerable-fixture deployment guard, gas report, Slither analysis, severity gate, and JSON artifact upload all passed. The CI workflow does not enforce a strict formatter gate.
+GitHub Actions main-branch [run #53158622734](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53158622734) completed successfully on 2027-01-01 after the signature-replay case study was merged. Solidity 0.8.26 build and **27 Foundry tests passed, 0 failed**: three `tx.origin` tests, three reentrancy tests, nine signature-replay tests, and twelve oracle-adapter tests. Vulnerable-fixture deployment guard, gas report, Slither analysis, severity gate, and JSON artifact upload all passed. The CI workflow does not enforce a strict formatter gate.
 
-The [Slither triage](SLITHER_TRIAGE.md) records the findings from the scan. Intentional vulnerabilities in the teaching fixtures are clearly separated from the patched examples.
+The [Slither triage](SLITHER_TRIAGE.md) records 15 result entries across 102 detectors; the severity gate passed with no untriaged High/Medium findings. The signed-wallet arbitrary-recipient finding has a narrow exact-function allowlist because both recipient and amount are authenticated in the EIP-712 digest. Intentional vulnerabilities in the teaching fixtures remain isolated.
 
 This is automated CI/static-analysis evidence for the recorded commit only. It is not a third-party audit, formal verification, or coverage guarantee. No on-chain deployment is claimed. The signature replay case study is scoped to the exact main-branch implementation and test commit; it has not received an independent review.
 

@@ -1,7 +1,7 @@
 # Slither Static-Analysis Triage — Solidity Audit Lab
 
 **Tool:** Slither 0.11.6 via GitHub Actions  
-**Run:** [#53157915970 — signature-replay CI and Slither gate](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53157915970)  
+**Run:** [#53158622734 — main-branch signature-replay CI and Slither gate](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53158622734)  
 **Artifact:** `slither-static-analysis` (JSON)  
 **Scope:** nine repository contracts; dependencies excluded  
 **Status:** automated analysis and internal triage; not an independent audit.
@@ -22,7 +22,7 @@ High detector findings are confined to intentionally vulnerable teaching fixture
 
 ## CI verification
 
-GitHub Actions [run #53157915970](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53157915970) compiled with Solidity 0.8.26 and passed build, 27 unit/fuzz tests, gas reporting, Slither, severity gate, and artifact upload. The CI workflow performs a non-mutating whitespace/patch check; it does not claim a strict formatter gate.
+GitHub Actions main-branch [run #53158622734](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53158622734) compiled with Solidity 0.8.26 and passed build, 27 unit/fuzz tests, the vulnerable-fixture deployment guard, gas report, Slither, severity gate, and artifact upload. The CI workflow performs a non-mutating whitespace/patch check; it does not claim a strict formatter gate.
 
 ## Reproduction
 

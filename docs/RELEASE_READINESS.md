@@ -8,7 +8,8 @@
 |---|---|---|---|
 | Reentrancy | ETH vault updates credit after callback | Checks-effects-interactions vault | Exploit PoC and regression test |
 | Authorization | `tx.origin` wallet authorization | `msg.sender` owner authorization | Forwarder phishing PoC and regression tests |
-| Oracle response validation | No intentionally vulnerable production oracle is supplied | Chainlink-compatible adapter validates answer, round, timestamps, freshness and decimals | Unit and fuzz tests |\n| Signature replay | Signed transfer with no nonce or domain | EIP-712 chain/contract domain, nonce, deadline, low-s/v validation and reentrancy lock | 9 replay/edge-case tests |
+| Oracle response validation | No intentionally vulnerable production oracle is supplied | Chainlink-compatible adapter validates answer, round, timestamps, freshness and decimals | Unit and fuzz tests |
+| Signature replay | Signed transfer with no nonce or domain | EIP-712 chain/contract domain, nonce, deadline, low-s/v validation and reentrancy lock | 9 replay/edge-case tests |
 
 ## Fixture isolation policy
 
@@ -32,7 +33,7 @@
 
 ## CI evidence
 
-The current workflow builds the contracts, executes Foundry tests, checks that vulnerable fixtures are not imported by Solidity deployment scripts, produces a gas report, runs Slither, enforces the repository's severity gate, and uploads the Slither JSON artifact.
+Main-branch GitHub Actions [run #53158622734](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53158622734) passed build, 27 Foundry tests, vulnerable-fixture deployment guard, gas report, Slither over nine contracts/102 detectors, severity gate, and JSON artifact upload.
 
 A clean pipeline does not mean the deliberately vulnerable fixtures are safe; expected High findings in those fixtures are part of the teaching purpose. It also does not certify the patched examples or replace an independent review.
 
