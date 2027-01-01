@@ -53,7 +53,7 @@ The vulnerable contracts are deliberately exploitable and must never hold real a
 
 ## Verification and static-analysis evidence
 
-GitHub Actions [run #46](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53113956428) completed successfully on 2027-01-01 for commit `56af14b5719b9ee6b8637c7a893e2a0e7dcd66cb`. It compiled with Solidity 0.8.26 and reported **12 tests passed, 0 failed**: three `tx.origin` authorization tests, two reentrancy tests, and seven oracle-adapter tests. Build, unit/fuzz tests, gas report, Slither, and JSON artifact upload passed. The CI workflow does not currently enforce a strict formatter gate.
+GitHub Actions [run #55](https://github.com/lokiii-devv/solidity-audit-lab/actions/runs/53114461324) completed successfully on 2027-01-01 for commit `56af14b5719b9ee6b8637c7a893e2a0e7dcd66cb`. It compiled with Solidity 0.8.26 and reported **12 tests passed, 0 failed**: three `tx.origin` authorization tests, two reentrancy tests, and seven oracle-adapter tests. Build, unit/fuzz tests, gas report, Slither, and JSON artifact upload passed. The CI workflow does not currently enforce a strict formatter gate.
 
 The [Slither triage](SLITHER_TRIAGE.md) records the findings from the scan. Intentional vulnerabilities in the teaching fixtures are clearly separated from the patched examples.
 
