@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Reentrancy | ETH vault updates credit after callback | Checks-effects-interactions vault | Exploit PoC and regression test |
 | Authorization | `tx.origin` wallet authorization | `msg.sender` owner authorization | Forwarder phishing PoC and regression tests |
-| Oracle response validation | No intentionally vulnerable production oracle is supplied | Chainlink-compatible adapter validates answer, round, timestamps, freshness and decimals | Unit and fuzz tests |
+| Oracle response validation | No intentionally vulnerable production oracle is supplied | Chainlink-compatible adapter validates answer, round, timestamps, freshness and decimals | Unit and fuzz tests |\n| Signature replay | Signed transfer with no nonce or domain | EIP-712 chain/contract domain, nonce, deadline, low-s/v validation and reentrancy lock | 9 replay/edge-case tests |
 
 ## Fixture isolation policy
 
@@ -27,7 +27,7 @@
 | Oracle adapter | Validates response structure and freshness | Select and verify feed identity, denomination, heartbeat, chain and governance for any application |
 | L2 sequencer protection | Not built into the generic Audit Lab adapter | Add sequencer uptime and grace-period controls before use in an L2 lending context |
 | Economic oracle manipulation | Not implemented | Add an application-specific threat model and manipulation-cost analysis |
-| Test breadth | Unit/fuzz PoCs for included labs | Add stateful invariants and cross-contract composition tests |
+| Test breadth | Unit/fuzz PoCs for included labs, including signature replay edge cases | Add stateful invariants and cross-contract composition tests for future labs |
 | Independent review | Not obtained | Obtain an external review for any proposed production adaptation |
 
 ## CI evidence
@@ -40,6 +40,7 @@ A clean pipeline does not mean the deliberately vulnerable fixtures are safe; ex
 
 - [x] Separate vulnerable fixtures from patched examples.
 - [x] Include exploit/regression tests for the documented reentrancy and `tx.origin` cases.
+- [x] Add a signature-replay case study with a nonce/domain/deadline-bound companion and deterministic replay, cross-domain, expiry, malleability, rollback and reentrancy tests.
 - [x] Keep vulnerable fixtures out of Solidity deployment scripts through a CI guard.
 - [x] Deploy workflow targets patched/testnet examples only (workflow not executed here).
 - [x] Document oracle-adapter assumptions and the absence of generic L2 sequencer protection.
