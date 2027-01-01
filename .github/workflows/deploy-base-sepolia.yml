@@ -36,6 +36,12 @@ jobs:
         run: forge install foundry-rs/forge-std --no-commit
       - name: Run tests
         run: forge test -vvv
+      - name: Block vulnerable fixtures from deployment scripts
+        run: |
+          if grep -R -nE 'src/vulnerable|vulnerable/' script/; then
+            echo "::error::Deployment scripts must never import vulnerable teaching fixtures."
+            exit 1
+          fi
       - name: Deploy safe demonstration contracts only
         run: forge script script/DeployAuditLabBaseSepolia.s.sol:DeployAuditLabBaseSepolia --rpc-url "$BASE_SEPOLIA_RPC_URL" --broadcast -vvvv
       - name: Preserve broadcast record
